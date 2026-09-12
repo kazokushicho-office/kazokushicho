@@ -242,6 +242,82 @@
       margin: 12px 0;
     }
 
+    .note-section {
+      background: var(--white);
+    }
+
+    .note-wrap {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(280px, .85fr);
+      gap: 42px;
+      align-items: start;
+    }
+
+    .note-intro {
+      color: var(--muted);
+      max-width: 680px;
+    }
+
+    .note-name {
+      margin: 18px 0 8px;
+      font-family: "Hiragino Mincho ProN", "Yu Mincho", serif;
+      font-size: 25px;
+      font-weight: 500;
+      letter-spacing: .06em;
+    }
+
+    .note-topics {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 20px 0 26px;
+    }
+
+    .note-topic {
+      display: inline-block;
+      padding: 5px 11px;
+      border: 1px solid var(--line);
+      background: var(--paper);
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .note-link {
+      display: inline-block;
+      text-decoration: none;
+      padding-bottom: 3px;
+      border-bottom: 1px solid var(--accent);
+      color: var(--accent-dark);
+      font-size: 14px;
+    }
+
+    .note-card {
+      border: 1px solid var(--line);
+      background: var(--paper);
+      padding: 28px;
+    }
+
+    .note-card-label {
+      color: var(--gold);
+      font-size: 11px;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+    }
+
+    .note-card h3 {
+      margin: 8px 0 12px;
+      font-family: "Hiragino Mincho ProN", "Yu Mincho", serif;
+      font-size: 21px;
+      font-weight: 500;
+    }
+
+    .note-card p {
+      color: var(--muted);
+      font-size: 13px;
+      margin: 0 0 18px;
+    }
+
+
     .notes {
       max-width: 800px;
       color: var(--muted);
@@ -271,6 +347,7 @@
       nav { display: none; }
       .plans, .features { grid-template-columns: 1fr; }
       .flow { grid-template-columns: 1fr; }
+      .note-wrap { grid-template-columns: 1fr; }
       .hero { min-height: 570px; }
       section { padding: 65px 0; }
     }
@@ -309,6 +386,7 @@
       <a href="#about">サービス</a>
       <a href="#plans">料金</a>
       <a href="#flow">ご依頼の流れ</a>
+      <a href="#note">読みもの</a>
       <a href="#contact">お問い合わせ</a>
     </nav>
   </div>
@@ -481,6 +559,53 @@
           <li>戸籍等の取得にかかる手数料・郵送料等の実費は別途必要です。</li>
           <li>調査内容によって追加料金が発生する場合は、事前にご案内します。</li>
         </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="note" class="note-section">
+    <div class="container">
+      <div class="section-head">
+        <div class="section-label">Journal</div>
+        <h2>調査のことを、noteでも書いています。</h2>
+        <p>実際の調査経験をもとに、戸籍や土地資料、郷土史について紹介しています。</p>
+      </div>
+
+      <div class="note-wrap">
+        <div>
+          <div class="note-name">地番の余白</div>
+          <p class="note-intro">
+            戸籍や閉鎖登記簿、土地台帳などを読みながら、家や土地の履歴を調べています。
+            古い集落の地番、本家・分家、婚姻、移住などを手掛かりに、
+            戸籍だけでは見えにくい家族と地域の歴史について記録しています。
+          </p>
+
+          <div class="note-topics">
+            <span class="note-topic">戸籍調査</span>
+            <span class="note-topic">土地調査</span>
+            <span class="note-topic">郷土史</span>
+            <span class="note-topic">古い資料の読解</span>
+          </div>
+
+          <a class="button" href="https://note.com/kazokushicho" target="_blank" rel="noopener noreferrer">
+            note「地番の余白」を読む
+          </a>
+        </div>
+
+        <article class="note-card">
+          <div class="note-card-label">Featured article</div>
+          <h3>戸籍の種類</h3>
+          <p>
+            現在戸籍、除籍、改製原戸籍、戸籍附票など、
+            家系調査で目にする戸籍の違いや、それぞれの役割についてまとめた記事です。
+          </p>
+          <a class="note-link"
+             href="https://note.com/kazokushicho/n/nde2e80d1dd79"
+             target="_blank"
+             rel="noopener noreferrer">
+            記事を読む →
+          </a>
+        </article>
       </div>
     </div>
   </section>
