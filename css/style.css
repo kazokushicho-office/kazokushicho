@@ -391,7 +391,6 @@ table.data.legal { max-width: 900px; }
 table.data.legal tbody th[scope="row"] { width: 30%; white-space: normal; background: #f8f6f0; font-weight: 600; }
 .prose .legal-heading { font-size: 21px; margin: 36px 0 10px; }
 .prose .legal-heading:first-child { margin-top: 0; }
-#cancel { margin-top: 56px; }
 
 /* ---------- Features ---------- */
 .features {
