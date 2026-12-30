@@ -3,396 +3,34 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="戸籍や除籍謄本などの公的資料をもとに、ご家族の歴史を調査し、家系図として整理します。">
   <title>家族史帖｜家系図調査・作成サービス</title>
-  <style>
-    :root {
-      --ink: #263238;
-      --muted: #667277;
-      --paper: #f7f4ed;
-      --white: #fffdf8;
-      --line: #ddd7ca;
-      --accent: #536b64;
-      --accent-dark: #3f554f;
-      --gold: #a58b61;
-    }
-
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body {
-      margin: 0;
-      color: var(--ink);
-      background: var(--paper);
-      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN",
-                   "Yu Gothic", Meiryo, sans-serif;
-      line-height: 1.9;
-    }
-
-    a { color: inherit; }
-    .container { width: min(1080px, calc(100% - 40px)); margin: 0 auto; }
-
-    header {
-      position: sticky;
-      top: 0;
-      z-index: 10;
-      background: rgba(255,253,248,.94);
-      border-bottom: 1px solid var(--line);
-      backdrop-filter: blur(8px);
-    }
-
-    .nav {
-      min-height: 68px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 20px;
-    }
-
-    .brand {
-      text-decoration: none;
-      font-family: "Hiragino Mincho ProN", "Yu Mincho", serif;
-      font-weight: 600;
-      letter-spacing: .08em;
-    }
-
-    nav { display: flex; gap: 22px; font-size: 14px; }
-    nav a { text-decoration: none; color: var(--muted); }
-    nav a:hover { color: var(--accent); }
-
-    .hero {
-      min-height: 650px;
-      display: grid;
-      place-items: center;
-      position: relative;
-      overflow: hidden;
-      background:
-        linear-gradient(rgba(247,244,237,.88), rgba(247,244,237,.94)),
-        radial-gradient(circle at 75% 25%, #d9d0bc 0 1px, transparent 1px);
-      background-size: auto, 18px 18px;
-    }
-
-    .hero::after {
-      content: "";
-      position: absolute;
-      width: 420px;
-      height: 420px;
-      border: 1px solid rgba(83,107,100,.18);
-      border-radius: 50%;
-      right: -120px;
-      bottom: -170px;
-    }
-
-    .hero-inner { width: min(850px, 100%); text-align: center; position: relative; z-index: 1; }
-    .eyebrow {
-      color: var(--gold);
-      font-size: 13px;
-      letter-spacing: .22em;
-      margin-bottom: 18px;
-    }
-
-    h1, h2 {
-      font-family: "Hiragino Mincho ProN", "Yu Mincho", serif;
-      font-weight: 500;
-      letter-spacing: .08em;
-    }
-
-    h1 {
-      margin: 0;
-      font-size: clamp(38px, 6vw, 68px);
-      line-height: 1.35;
-    }
-
-    .hero-lead {
-      margin: 28px auto 34px;
-      max-width: 650px;
-      color: var(--muted);
-      font-size: 17px;
-    }
-
-    .button {
-      display: inline-block;
-      padding: 12px 28px;
-      border-radius: 2px;
-      text-decoration: none;
-      background: var(--accent);
-      color: white;
-      transition: .2s;
-    }
-
-    .button:hover { background: var(--accent-dark); transform: translateY(-1px); }
-
-    section { padding: 90px 0; }
-    section:nth-of-type(even) { background: var(--white); }
-
-    .section-head { margin-bottom: 45px; }
-    .section-label {
-      color: var(--gold);
-      font-size: 12px;
-      letter-spacing: .2em;
-      text-transform: uppercase;
-    }
-    h2 { font-size: clamp(28px, 4vw, 40px); margin: 8px 0 10px; }
-    .section-head p { margin: 0; color: var(--muted); }
-
-    .intro {
-      max-width: 760px;
-      font-size: 16px;
-    }
-
-    .plans {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 20px;
-    }
-
-    .card {
-      background: var(--white);
-      border: 1px solid var(--line);
-      padding: 32px 28px;
-    }
-
-    .card.featured {
-      border-top: 3px solid var(--accent);
-      padding-top: 30px;
-    }
-
-    .card h3 {
-      margin: 0 0 10px;
-      font-family: "Hiragino Mincho ProN", "Yu Mincho", serif;
-      font-size: 22px;
-      font-weight: 500;
-    }
-
-    .price { font-size: 25px; font-weight: 600; margin: 12px 0 18px; }
-    .price small { font-size: 13px; font-weight: normal; color: var(--muted); }
-    .card p { color: var(--muted); font-size: 14px; margin-bottom: 20px; }
-    .card ul { margin: 0; padding-left: 1.2em; font-size: 14px; }
-
-    .lineage-definition {
-      margin: 34px 0 0;
-      padding: 28px 30px;
-      border: 1px solid var(--line);
-      background: #f8f6f0;
-    }
-    .lineage-definition h3 {
-      margin: 0 0 12px;
-      font-family: "Hiragino Mincho ProN", "Yu Mincho", serif;
-      font-size: 20px;
-      font-weight: 500;
-    }
-    .lineage-definition p {
-      margin: 0 0 10px;
-      color: var(--muted);
-      font-size: 14px;
-    }
-    .lineage-example {
-      margin: 16px 0;
-      padding: 14px 16px;
-      border-left: 3px solid var(--gold);
-      background: var(--white);
-      font-size: 14px;
-      line-height: 1.9;
-    }
-    .lineage-definition ul {
-      margin: 10px 0 0;
-      padding-left: 1.3em;
-      font-size: 13px;
-      color: var(--muted);
-    }
-
-    .features {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 28px;
-    }
-
-    .feature { padding: 10px 0; }
-    .feature-number {
-      color: var(--gold);
-      font-family: Georgia, serif;
-      font-size: 24px;
-    }
-    .feature h3 { margin: 5px 0; font-family: "Hiragino Mincho ProN", "Yu Mincho", serif; font-size: 20px; }
-    .feature p { margin: 0; color: var(--muted); font-size: 14px; }
-
-    .flow { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; }
-    .step {
-      position: relative;
-      padding: 22px 15px;
-      border-top: 1px solid var(--accent);
-    }
-    .step span { font-size: 12px; color: var(--gold); }
-    .step h3 { font-size: 16px; margin: 6px 0; }
-    .step p { font-size: 13px; color: var(--muted); margin: 0; }
-
-    .referral {
-      background: #e9e6dc !important;
-    }
-    .referral-box {
-      max-width: 760px;
-      margin: auto;
-      text-align: center;
-      padding: 42px 30px;
-      border: 1px solid var(--line);
-      background: var(--white);
-    }
-    .discount {
-      font-family: "Hiragino Mincho ProN", "Yu Mincho", serif;
-      font-size: 26px;
-      margin: 12px 0;
-    }
-
-    .note-section {
-      background: var(--white);
-    }
-
-    .note-wrap {
-      display: grid;
-      grid-template-columns: minmax(0, 1.15fr) minmax(280px, .85fr);
-      gap: 42px;
-      align-items: start;
-    }
-
-    .note-intro {
-      color: var(--muted);
-      max-width: 680px;
-    }
-
-    .note-name {
-      margin: 18px 0 8px;
-      font-family: "Hiragino Mincho ProN", "Yu Mincho", serif;
-      font-size: 25px;
-      font-weight: 500;
-      letter-spacing: .06em;
-    }
-
-    .note-topics {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin: 20px 0 26px;
-    }
-
-    .note-topic {
-      display: inline-block;
-      padding: 5px 11px;
-      border: 1px solid var(--line);
-      background: var(--paper);
-      color: var(--muted);
-      font-size: 12px;
-    }
-
-    .note-link {
-      display: inline-block;
-      text-decoration: none;
-      padding-bottom: 3px;
-      border-bottom: 1px solid var(--accent);
-      color: var(--accent-dark);
-      font-size: 14px;
-    }
-
-    .note-card {
-      border: 1px solid var(--line);
-      background: var(--paper);
-      padding: 28px;
-    }
-
-    .note-card-label {
-      color: var(--gold);
-      font-size: 11px;
-      letter-spacing: .14em;
-      text-transform: uppercase;
-    }
-
-    .note-card h3 {
-      margin: 8px 0 12px;
-      font-family: "Hiragino Mincho ProN", "Yu Mincho", serif;
-      font-size: 21px;
-      font-weight: 500;
-    }
-
-    .note-card p {
-      color: var(--muted);
-      font-size: 13px;
-      margin: 0 0 18px;
-    }
-
-
-    .notes {
-      max-width: 800px;
-      color: var(--muted);
-      font-size: 13px;
-    }
-    .notes ul { padding-left: 1.2em; }
-
-    .contact {
-      text-align: center;
-      background: var(--accent) !important;
-      color: white;
-    }
-    .contact .section-label { color: #d9c89f; }
-    .contact p { color: rgba(255,255,255,.8); }
-    .contact .button { background: white; color: var(--accent-dark); margin-top: 15px; }
-    .contact .button:hover { background: #f3f1eb; }
-
-    footer {
-      padding: 28px 0;
-      text-align: center;
-      font-size: 12px;
-      color: var(--muted);
-      background: var(--white);
-    }
-
-    @media (max-width: 800px) {
-      nav { display: none; }
-      .plans, .features { grid-template-columns: 1fr; }
-      .flow { grid-template-columns: 1fr; }
-      .note-wrap { grid-template-columns: 1fr; }
-      .hero { min-height: 570px; }
-      section { padding: 65px 0; }
-    }
-
-    @media (max-width: 480px) {
-      .container { width: min(100% - 28px, 1080px); }
-      h1 { font-size: 38px; }
-      .hero-lead { font-size: 15px; }
-      .card { padding: 26px 22px; }
-    }
-  
-    .contact-email {
-      margin-top: 20px;
-      font-size: 15px;
-      letter-spacing: .02em;
-    }
-    .contact-email a {
-      color: inherit;
-      text-decoration: underline;
-      text-underline-offset: 3px;
-      overflow-wrap: anywhere;
-    }
-    .contact-note {
-      margin-top: 8px;
-      font-size: 13px;
-      opacity: .78;
-    }
-  </style>
+  <meta name="description" content="戸籍や除籍謄本などの公的資料をもとに、ご家族の歴史を調査し、家系図として整理します。お試し調査 税込16,500円～、戸籍調査 税込44,000円～、家系図作成 税込77,000円～。">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="家族史帖">
+  <meta property="og:title" content="家族史帖｜家系図調査・作成サービス">
+  <meta property="og:description" content="戸籍や除籍謄本などの公的資料をもとに、ご家族の歴史を調査し、家系図として整理します。">
+  <link rel="stylesheet" href="css/style.css">
 </head>
 
 <body>
+<a class="skip-link" href="#main">本文へ移動</a>
 <header>
   <div class="container nav">
-    <a class="brand" href="#">家族史帖</a>
-    <nav>
-      <a href="#about">サービス</a>
-      <a href="#plans">料金</a>
-      <a href="#flow">ご依頼の流れ</a>
+    <a class="brand" href="./">家族史帖</a>
+    <button class="nav-toggle" type="button" aria-controls="site-nav" aria-expanded="false">メニュー</button>
+    <nav id="site-nav" class="site-nav" aria-label="サイト内メニュー">
+      <a href="services/">サービス</a>
+      <a href="pricing/">料金</a>
+      <a href="samples/">納品物</a>
+      <a href="flow/">ご利用の流れ</a>
+      <a href="faq/">よくある質問</a>
       <a href="#note">読みもの</a>
       <a href="#contact">お問い合わせ</a>
     </nav>
   </div>
 </header>
 
-<main>
+<main id="main">
   <section class="hero">
     <div class="container hero-inner">
       <div class="eyebrow">家族史帖 ｜ FAMILY HISTORY RESEARCH</div>
@@ -401,7 +39,10 @@
         戸籍や除籍謄本などの公的資料をもとに、<br>
         あなたの家系を一つひとつ辿り、分かりやすく整理します。
       </p>
-      <a class="button" href="#contact">調査について相談する</a>
+      <div class="hero-actions">
+        <a class="button" href="#contact">調査について相談する</a>
+        <a class="button ghost" href="services/">サービス内容を見る</a>
+      </div>
     </div>
   </section>
 
@@ -416,6 +57,9 @@
         家系図の調査では、現在分かっている情報を出発点として、戸籍・除籍・改製原戸籍などの資料を順に確認していきます。
         確認できた事実と、資料からは確認できない事項を区別しながら、ご家族のつながりを丁寧に整理します。
       </p>
+      <div class="section-more">
+        <a class="text-link" href="services/">サービス案内を詳しく見る →</a>
+      </div>
     </div>
   </section>
 
@@ -430,63 +74,64 @@
       <div class="plans">
         <article class="card">
           <h3>お試し調査</h3>
-          <div class="price">15,000円～ <small>税込</small></div>
-          <p>まずは家系を調べてみたい方に。</p>
+          <div class="price">16,500円～ <small>税込／1系統</small></div>
+          <p>初めての方向けの入門プランです。</p>
           <ul>
-            <li>1名を起点とした調査</li>
-            <li>3～4世代程度を目安</li>
-            <li>簡易家系図</li>
-            <li>調査結果の整理</li>
+            <li>1系統・3～4世代程度を目安に調査</li>
+            <li>直系の親子関係を中心に整理</li>
+            <li>簡易家系図・調査結果概要</li>
+            <li>調査人物一覧・調査資料一覧</li>
           </ul>
+          <a class="text-link" href="services/trial.html">お試し調査の詳細 →</a>
         </article>
 
         <article class="card featured">
           <h3>戸籍調査</h3>
-          <div class="price">40,000円～ <small>税込</small></div>
-          <p>1系統を対象に、可能な範囲で直系を遡ります。</p>
+          <div class="price">44,000円～ <small>税込／1系統</small></div>
+          <p>ご指定の直系先祖を、取得・確認できる範囲まで遡ります。</p>
           <ul>
             <li>1系統の戸籍・除籍・改製原戸籍等</li>
-            <li>親子・兄弟姉妹関係</li>
-            <li>本籍地の変遷</li>
-            <li>調査結果レポート</li>
+            <li>親子・婚姻・養子縁組等の関係</li>
+            <li>本籍地・戸籍の変遷</li>
+            <li>簡易家系図・調査結果レポート</li>
           </ul>
+          <a class="text-link" href="services/koseki.html">戸籍調査の詳細 →</a>
         </article>
 
         <article class="card">
           <h3>家系図作成</h3>
-          <div class="price">70,000円～ <small>税込</small></div>
-          <p>1系統の戸籍調査を行い、家系図としてまとめます。</p>
+          <div class="price">77,000円～ <small>税込／1系統</small></div>
+          <p>戸籍調査の結果を、保存用の家系図と記録に仕上げます。</p>
           <ul>
             <li>1系統の戸籍等の調査</li>
-            <li>親族関係の整理</li>
-            <li>家系図の作成</li>
-            <li>調査結果レポート</li>
+            <li>保存用家系図（和モダン・PDF）</li>
+            <li>家系調査報告書（家系の変遷レポートを含む）</li>
           </ul>
+          <a class="text-link" href="services/family-tree.html">家系図作成の詳細 →</a>
         </article>
       </div>
 
-      <div class="lineage-definition">
-        <h3>「1系統」とは？</h3>
-        <p>家族史帖では、料金プラン上の「1系統」を、<strong>起点となる人物から、父方または母方のいずれか一方向へ遡る直系のつながり</strong>として扱います。</p>
-        <div class="lineage-example">
-          <strong>例：父方の1系統</strong><br>
-          ご本人 → 父 → 父方祖父 → 父方曾祖父 → その上の直系先祖…
-        </div>
-        <p>父方と母方の両方を遡る場合は「2系統」となります。また、祖父の配偶者側の先祖など、途中から別の家系へ遡る場合も別系統として扱います。</p>
-        <ul>
-          <li>兄弟姉妹や配偶者は、親族関係を確認するため戸籍上の情報を整理することがあります。</li>
-          <li>兄弟姉妹の子孫や、配偶者側の先祖を詳しく遡る調査は、原則として別系統・追加調査となります。</li>
-          <li>実際の系統数が分かりにくい場合は、お見積り前に調査範囲を確認してご案内します。</li>
-        </ul>
+      <div class="callout">
+        <h3>「1系統」とは</h3>
+        <p>各プランの料金は「系統」を単位としています。1系統とは、<strong>起点となる人物から、父方または母方のいずれか一方向へ直系先祖を遡る流れ</strong>です（例：ご本人 → 父 → 父方祖父 → 父方曾祖父 → …）。父方・母方の双方を調べる場合は、複数系統の調査となります。お試し調査は、1系統を3～4世代程度まで調べるプランです。</p>
+        <p><a class="text-link" href="pricing/#lineage">系統数の考え方を詳しく見る →</a></p>
+      </div>
+
+      <div class="callout important">
+        <p class="lead-strong">調査開始後に、戸籍の通数・自治体数・転籍回数が多いことだけを理由として、追加料金を請求することはありません。</p>
+        <p>追加料金が発生するのは、当初合意した調査範囲を超える追加調査をご希望いただいた場合のみです。その場合も、事前に内容と料金をご提示し、ご了承をいただいてから実施します。</p>
       </div>
 
       <div class="notes">
         <ul>
-          <li>戸籍謄本・除籍謄本等の取得費用、郵送料などの実費は別途ご負担いただきます。</li>
-          <li>料金は調査範囲・資料の取得状況等により変動する場合があります。</li>
-          <li>追加調査をご希望の場合は、内容を確認のうえ個別にお見積もりします。</li>
-          <li>2系統以上の調査や傍系親族の詳細調査は、調査範囲を確認のうえ別途お見積もりします。</li>
+          <li>戸籍謄本・除籍謄本等の取得手数料、郵送料などの実費は基本料金とは別にご負担いただきます。</li>
+          <li>料金は、事前に合意する調査範囲・ご希望の納品物・オプション等によって異なります。</li>
         </ul>
+      </div>
+
+      <div class="section-more">
+        <a class="text-link" href="pricing/">料金の詳細を見る →</a>
+        <a class="text-link" href="samples/" style="margin-left:24px">納品物を見る →</a>
       </div>
     </div>
   </section>
@@ -506,7 +151,7 @@
         <div class="feature">
           <div class="feature-number">02</div>
           <h3>事実と推測を分ける</h3>
-          <p>確認できた事実と、資料から確認できない事項を明確に区別します。</p>
+          <p>確認できた事実と、推定・考察、確認できない事項を明確に区別します。</p>
         </div>
         <div class="feature">
           <div class="feature-number">03</div>
@@ -517,18 +162,57 @@
     </div>
   </section>
 
+  <section id="guide">
+    <div class="container">
+      <div class="section-head">
+        <div class="section-label">Guide</div>
+        <h2>ご依頼の前に</h2>
+        <p>調べられる内容・受け取れるもの・料金の決まり方を、ページごとにご案内しています。</p>
+      </div>
+      <div class="guide-links">
+        <a class="guide-link" href="services/">
+          <span class="section-label">Services</span>
+          <strong>サービス案内</strong>
+          <span class="desc">各プランで何を調べ、どこまで整理するのか。</span>
+        </a>
+        <a class="guide-link" href="samples/">
+          <span class="section-label">Samples</span>
+          <strong>納品物の紹介</strong>
+          <span class="desc">簡易家系図・保存用家系図・報告書の見本。</span>
+        </a>
+        <a class="guide-link" href="pricing/">
+          <span class="section-label">Pricing</span>
+          <strong>料金と系統数</strong>
+          <span class="desc">基本料金、系統数の考え方、追加料金の原則。</span>
+        </a>
+        <a class="guide-link" href="faq/">
+          <span class="section-label">FAQ</span>
+          <strong>よくある質問</strong>
+          <span class="desc">必要な情報、調査できる範囲などのご質問。</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
   <section id="flow">
     <div class="container">
       <div class="section-head">
         <div class="section-label">Flow</div>
-        <h2>ご依頼の流れ</h2>
+        <h2>ご利用の流れ</h2>
+        <p>調査範囲とお見積りにご納得いただいてから、調査を始めます。</p>
       </div>
       <div class="flow">
-        <div class="step"><span>01</span><h3>お問い合わせ</h3><p>分かる範囲の情報をお知らせください。</p></div>
-        <div class="step"><span>02</span><h3>内容確認</h3><p>調査範囲と料金の目安をご案内します。</p></div>
-        <div class="step"><span>03</span><h3>ご依頼</h3><p>ご了承後、調査を開始します。</p></div>
-        <div class="step"><span>04</span><h3>調査・整理</h3><p>資料を収集し、親族関係を整理します。</p></div>
-        <div class="step"><span>05</span><h3>納品</h3><p>家系図・調査結果をデータでお渡しします。</p></div>
+        <div class="step"><span>01</span><h3>お問い合わせ・ご相談</h3><p>分かる範囲の情報をお知らせください。</p></div>
+        <div class="step"><span>02</span><h3>調査内容・範囲の確認</h3><p>調べたい系統や目的を伺います。</p></div>
+        <div class="step"><span>03</span><h3>お見積り</h3><p>調査範囲と納品物に応じてご提示します。</p></div>
+        <div class="step"><span>04</span><h3>合意・書類の準備</h3><p>委任状等が必要な場合はご準備をお願いします。</p></div>
+        <div class="step"><span>05</span><h3>戸籍等の調査</h3><p>合意した範囲で資料を請求・確認します。</p></div>
+        <div class="step"><span>06</span><h3>整理・成果物制作</h3><p>親族関係を整理し、成果物を作成します。</p></div>
+        <div class="step"><span>07</span><h3>納品</h3><p>家系図・調査結果をデータでお渡しします。</p></div>
+      </div>
+      <div class="section-more">
+        <a class="text-link" href="flow/">ご利用の流れを詳しく見る →</a>
+        <a class="text-link" href="faq/" style="margin-left:24px">よくある質問 →</a>
       </div>
     </div>
   </section>
@@ -554,10 +238,10 @@
       <div class="notes">
         <ul>
           <li>調査可能な範囲は、資料の保存状況等によって異なります。</li>
-          <li>資料に記載されていない情報について、推測による補完は行いません。</li>
+          <li>資料に記載されていない情報を、推測で事実として補うことはありません。推定を記載する場合は、根拠を示し、事実と明確に区別します。</li>
           <li>確認できた事実と、確認できなかった事項を区別して報告します。</li>
           <li>戸籍等の取得にかかる手数料・郵送料等の実費は別途必要です。</li>
-          <li>調査内容によって追加料金が発生する場合は、事前にご案内します。</li>
+          <li>当初の調査範囲を超える追加調査をご希望の場合は、事前に内容と料金をご案内し、ご了承を得てから実施します。</li>
         </ul>
       </div>
     </div>
@@ -628,8 +312,23 @@
 
 <footer>
   <div class="container">
-    © 2026 家族史帖 ｜ 家系図調査・作成サービス
+    <nav class="footer-nav" aria-label="フッターメニュー">
+      <a href="./">トップ</a>
+      <a href="services/">サービス案内</a>
+      <a href="services/trial.html">お試し調査</a>
+      <a href="services/koseki.html">戸籍調査</a>
+      <a href="services/family-tree.html">家系図作成</a>
+      <a href="pricing/">料金</a>
+      <a href="samples/">納品物</a>
+      <a href="flow/">ご利用の流れ</a>
+      <a href="faq/">よくある質問</a>
+      <a href="https://note.com/kazokushicho" target="_blank" rel="noopener noreferrer">note</a>
+      <a href="legal/tokushoho.html">特定商取引法に基づく表記</a>
+      <a href="legal/privacy.html">プライバシーポリシー</a>
+    </nav>
+    <div class="copyright">© 2026 家族史帖 ｜ 家系図調査・作成サービス</div>
   </div>
 </footer>
+<script src="js/main.js"></script>
 </body>
 </html>
