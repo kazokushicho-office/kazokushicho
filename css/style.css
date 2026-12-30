@@ -1,0 +1,723 @@
+/* =========================================================
+   家族史帖 共通スタイル
+   ========================================================= */
+:root {
+  --ink: #263238;
+  --muted: #5a666b;
+  --paper: #f7f4ed;
+  --white: #fffdf8;
+  --kinari: #f4efe2;
+  --line: #ddd7ca;
+  --accent: #536b64;
+  --accent-dark: #3f554f;
+  --gold: #a58b61;          /* 罫線・装飾用 */
+  --gold-text: #6f5c3a;     /* 文字用（コントラスト確保） */
+  --mincho: "Hiragino Mincho ProN", "Yu Mincho", "YuMincho", serif;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+body {
+  margin: 0;
+  color: var(--ink);
+  background: var(--paper);
+  font-family: -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN",
+               "Yu Gothic", Meiryo, sans-serif;
+  line-height: 1.9;
+}
+
+a { color: inherit; }
+.container { width: min(1080px, calc(100% - 40px)); margin: 0 auto; }
+.narrow { max-width: 800px; }
+
+/* ---------- Header / Navigation ---------- */
+header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: rgba(255,253,248,.94);
+  border-bottom: 1px solid var(--line);
+  backdrop-filter: blur(8px);
+}
+
+.nav {
+  min-height: 68px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.brand {
+  text-decoration: none;
+  font-family: var(--mincho);
+  font-weight: 600;
+  letter-spacing: .08em;
+  font-size: 18px;
+}
+
+.site-nav { display: flex; gap: 20px; font-size: 14px; }
+.site-nav a { text-decoration: none; color: var(--muted); white-space: nowrap; }
+.site-nav a:hover { color: var(--accent); }
+.site-nav a[aria-current="page"] {
+  color: var(--accent-dark);
+  border-bottom: 1px solid var(--gold);
+}
+
+.nav-toggle {
+  display: none;
+  border: 1px solid var(--line);
+  background: var(--white);
+  color: var(--ink);
+  padding: 6px 12px;
+  font-size: 13px;
+  border-radius: 2px;
+  cursor: pointer;
+}
+
+/* ---------- Accessibility ---------- */
+.skip-link {
+  position: absolute;
+  left: 12px;
+  top: -60px;
+  z-index: 100;
+  padding: 8px 16px;
+  background: var(--accent-dark);
+  color: #fff;
+  text-decoration: none;
+  font-size: 14px;
+}
+.skip-link:focus { top: 12px; }
+a:focus-visible, button:focus-visible, summary:focus-visible {
+  outline: 2px solid var(--accent-dark);
+  outline-offset: 3px;
+}
+.contact a:focus-visible { outline-color: #fff; }
+
+/* ---------- Typography ---------- */
+h1, h2, h3 {
+  font-family: var(--mincho);
+  font-weight: 500;
+  letter-spacing: .06em;
+}
+h1, h2 { letter-spacing: .08em; }
+
+/* ---------- Hero (top page) ---------- */
+.hero {
+  min-height: 650px;
+  display: grid;
+  place-items: center;
+  position: relative;
+  overflow: hidden;
+  background:
+    linear-gradient(rgba(247,244,237,.88), rgba(247,244,237,.94)),
+    radial-gradient(circle at 75% 25%, #d9d0bc 0 1px, transparent 1px);
+  background-size: auto, 18px 18px;
+}
+
+.hero::after {
+  content: "";
+  position: absolute;
+  width: 420px;
+  height: 420px;
+  border: 1px solid rgba(83,107,100,.18);
+  border-radius: 50%;
+  right: -120px;
+  bottom: -170px;
+}
+
+.hero-inner { width: min(850px, 100%); text-align: center; position: relative; z-index: 1; }
+.eyebrow {
+  color: var(--gold-text);
+  font-size: 13px;
+  letter-spacing: .22em;
+  margin-bottom: 18px;
+}
+
+.hero h1 {
+  margin: 0;
+  font-size: clamp(38px, 6vw, 68px);
+  line-height: 1.35;
+}
+
+.hero-lead {
+  margin: 28px auto 34px;
+  max-width: 650px;
+  color: var(--muted);
+  font-size: 17px;
+}
+
+.hero-actions { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+
+/* ---------- Page hero (sub pages) ---------- */
+.page-hero {
+  padding: 70px 0 56px;
+  border-bottom: 1px solid var(--line);
+  background:
+    linear-gradient(rgba(247,244,237,.9), rgba(247,244,237,.96)),
+    radial-gradient(circle at 75% 25%, #d9d0bc 0 1px, transparent 1px);
+  background-size: auto, 18px 18px;
+}
+.page-hero h1 {
+  margin: 6px 0 12px;
+  font-size: clamp(30px, 4.6vw, 44px);
+  line-height: 1.4;
+}
+.page-hero p { margin: 0; color: var(--muted); max-width: 720px; }
+
+.breadcrumb {
+  font-size: 12px;
+  color: var(--muted);
+  margin-bottom: 20px;
+}
+.breadcrumb a { text-decoration: none; }
+.breadcrumb a:hover { color: var(--accent); }
+.breadcrumb span[aria-hidden] { margin: 0 6px; color: var(--line); }
+
+/* ---------- Buttons / links ---------- */
+.button {
+  display: inline-block;
+  padding: 12px 28px;
+  border-radius: 2px;
+  text-decoration: none;
+  background: var(--accent);
+  color: white;
+  border: 1px solid var(--accent);
+  transition: .2s;
+}
+.button:hover { background: var(--accent-dark); border-color: var(--accent-dark); transform: translateY(-1px); }
+.button.ghost { background: transparent; color: var(--accent-dark); }
+.button.ghost:hover { background: var(--white); }
+
+.text-link {
+  display: inline-block;
+  text-decoration: none;
+  padding-bottom: 2px;
+  border-bottom: 1px solid var(--accent);
+  color: var(--accent-dark);
+  font-size: 14px;
+}
+.text-link:hover { color: var(--accent); }
+
+/* ---------- Sections ---------- */
+section { padding: 90px 0; }
+main > section:nth-of-type(even) { background: var(--white); }
+
+.section-head { margin-bottom: 45px; }
+.section-label {
+  color: var(--gold-text);
+  font-size: 12px;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+}
+h2 { font-size: clamp(26px, 4vw, 38px); margin: 8px 0 10px; line-height: 1.5; }
+.section-head p { margin: 0; color: var(--muted); }
+.section-more { margin-top: 36px; }
+
+.intro { max-width: 760px; font-size: 16px; }
+
+.prose { max-width: 800px; }
+.prose h3 { font-size: 21px; margin: 40px 0 10px; }
+.prose h3:first-child { margin-top: 0; }
+.prose p, .prose li { font-size: 15px; }
+.prose p { margin: 0 0 14px; }
+.prose ul, .prose ol { padding-left: 1.3em; margin: 0 0 16px; }
+.muted { color: var(--muted); }
+.small { font-size: 13px; }
+
+/* ---------- Cards / plans ---------- */
+.plans {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.card {
+  background: var(--white);
+  border: 1px solid var(--line);
+  padding: 32px 28px;
+  display: flex;
+  flex-direction: column;
+}
+.card.featured { border-top: 3px solid var(--accent); padding-top: 30px; }
+.card h3 { margin: 0 0 10px; font-size: 22px; }
+.price { font-size: 25px; font-weight: 600; margin: 12px 0 18px; }
+.price small { font-size: 13px; font-weight: normal; color: var(--muted); }
+.card p { color: var(--muted); font-size: 14px; margin: 0 0 20px; }
+.card ul { margin: 0 0 20px; padding-left: 1.2em; font-size: 14px; }
+.card .text-link { margin-top: auto; align-self: flex-start; }
+
+/* ---------- Plan detail (services page) ---------- */
+.plan-detail {
+  background: var(--white);
+  border: 1px solid var(--line);
+  padding: 40px 40px 34px;
+  margin-bottom: 28px;
+}
+.plan-detail.featured { border-top: 3px solid var(--accent); }
+.plan-detail-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 16px;
+  margin-bottom: 22px;
+}
+.plan-detail-head h2, .plan-detail-head h3 { margin: 0; font-size: 26px; }
+.plan-detail-head .price { margin: 0; }
+.plan-purpose { color: var(--muted); margin: 0 0 24px; }
+.plan-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 26px 40px;
+}
+.plan-grid h3, .plan-grid h4 {
+  margin: 0 0 6px;
+  font-size: 14px;
+  color: var(--accent-dark);
+  letter-spacing: .06em;
+}
+.plan-grid ul { margin: 0; padding-left: 1.2em; font-size: 14px; }
+.plan-grid p { margin: 0; font-size: 14px; }
+
+.plan-grid h3 { font-family: inherit; font-weight: 600; }
+.plan-pager {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 28px;
+  margin-top: 10px;
+}
+.lineage-figure .figure-title { margin: 0 0 4px; font-size: 17px; }
+
+/* ---------- Callouts / notes ---------- */
+.callout {
+  border: 1px solid var(--line);
+  background: #f8f6f0;
+  padding: 26px 30px;
+  margin: 28px 0;
+}
+.callout h3 { margin: 0 0 10px; font-size: 20px; }
+.callout p { margin: 0 0 10px; color: var(--muted); font-size: 14px; }
+.callout p:last-child { margin-bottom: 0; }
+.callout ul { margin: 10px 0 0; padding-left: 1.3em; font-size: 14px; color: var(--muted); }
+
+.callout.important {
+  border-left: 4px solid var(--accent);
+  background: var(--white);
+}
+.callout.important .lead-strong {
+  font-family: var(--mincho);
+  font-size: 19px;
+  color: var(--ink);
+  line-height: 1.7;
+}
+
+.notes {
+  max-width: 800px;
+  color: var(--muted);
+  font-size: 13px;
+}
+.notes ul { padding-left: 1.2em; }
+
+.fiction-badge {
+  display: inline-block;
+  padding: 3px 12px;
+  border: 1px solid var(--gold);
+  color: var(--gold-text);
+  background: #fbf6ea;
+  font-size: 12px;
+  letter-spacing: .06em;
+}
+
+/* ---------- Lineage (系統) ---------- */
+.lineage-example {
+  margin: 16px 0;
+  padding: 14px 18px;
+  border-left: 3px solid var(--gold);
+  background: var(--white);
+  font-size: 14px;
+  line-height: 1.8;
+  font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, "Hiragino Kaku Gothic ProN", monospace;
+  white-space: pre;
+  overflow-x: auto;
+}
+
+.lineage-figures {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  margin: 24px 0;
+}
+.lineage-figure {
+  margin: 0;
+  min-width: 0;
+  overflow-x: auto;
+  background: var(--white);
+  border: 1px solid var(--line);
+  padding: 22px;
+}
+.lineage-figure h3, .lineage-figure h4 { margin: 0 0 4px; font-family: var(--mincho); font-weight: 500; font-size: 17px; }
+.lineage-figure p { margin: 0 0 12px; font-size: 13px; color: var(--muted); }
+.lineage-figure svg { width: 100%; height: auto; display: block; }
+
+/* ---------- Tables ---------- */
+.table-wrap { overflow-x: auto; margin: 0 0 20px; }
+table.data {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--white);
+  font-size: 14px;
+}
+table.data th, table.data td {
+  border: 1px solid var(--line);
+  padding: 12px 16px;
+  text-align: left;
+  vertical-align: top;
+}
+table.data thead th {
+  background: #eee9dc;
+  font-weight: 600;
+  font-size: 13px;
+  letter-spacing: .04em;
+}
+table.data td.num { white-space: nowrap; font-weight: 600; }
+table.data tbody th[scope="row"] { white-space: nowrap; }
+table.data .tbd { color: var(--muted); font-weight: normal; }
+
+/* ---------- Features ---------- */
+.features {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+}
+.feature { padding: 10px 0; }
+.feature-number { color: var(--gold-text); font-family: Georgia, serif; font-size: 24px; }
+.feature h3 { margin: 5px 0; font-size: 20px; }
+.feature p { margin: 0; color: var(--muted); font-size: 14px; }
+
+/* ---------- Flow (summary) ---------- */
+.flow { display: grid; grid-template-columns: repeat(7, 1fr); gap: 10px; }
+.step { position: relative; padding: 22px 12px; border-top: 1px solid var(--accent); }
+.step span { font-size: 12px; color: var(--gold-text); }
+.step h3 { font-size: 15px; margin: 6px 0; font-family: inherit; font-weight: 600; letter-spacing: .02em; line-height: 1.6; }
+.step p { font-size: 13px; color: var(--muted); margin: 0; }
+
+/* ---------- Flow (detail) ---------- */
+.flow-detail { list-style: none; margin: 0; padding: 0; max-width: 860px; }
+.flow-detail > li {
+  display: grid;
+  grid-template-columns: 72px 1fr;
+  gap: 0 24px;
+  position: relative;
+  padding-bottom: 38px;
+}
+.flow-detail > li::before {
+  content: "";
+  position: absolute;
+  left: 35px;
+  top: 56px;
+  bottom: 4px;
+  width: 1px;
+  background: var(--line);
+}
+.flow-detail > li:last-child::before { display: none; }
+.flow-num {
+  width: 72px;
+  height: 72px;
+  border: 1px solid var(--accent);
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-family: Georgia, serif;
+  color: var(--accent-dark);
+  font-size: 22px;
+  background: var(--white);
+}
+.flow-body h3 { margin: 14px 0 8px; font-size: 21px; }
+.flow-body p { margin: 0 0 10px; font-size: 15px; }
+.flow-body ul { margin: 0 0 10px; padding-left: 1.2em; font-size: 14px; color: var(--muted); }
+.flow-body .callout { margin: 14px 0 0; padding: 18px 22px; }
+
+/* ---------- FAQ ---------- */
+.faq-group { margin-bottom: 50px; }
+.faq-group h2 { font-size: 24px; margin-bottom: 18px; }
+.faq-list { border-top: 1px solid var(--line); }
+.faq-item { border-bottom: 1px solid var(--line); }
+.faq-item summary {
+  list-style: none;
+  cursor: pointer;
+  padding: 20px 44px 20px 46px;
+  position: relative;
+  font-weight: 600;
+  font-size: 15px;
+}
+.faq-item summary::-webkit-details-marker { display: none; }
+.faq-item summary::before {
+  content: "Q";
+  position: absolute;
+  left: 8px;
+  top: 17px;
+  font-family: Georgia, serif;
+  color: var(--gold-text);
+  font-size: 20px;
+}
+.faq-item summary::after {
+  content: "+";
+  position: absolute;
+  right: 12px;
+  top: 16px;
+  font-size: 20px;
+  color: var(--muted);
+}
+.faq-item[open] summary::after { content: "−"; }
+.faq-answer {
+  padding: 0 20px 24px 46px;
+  position: relative;
+  font-size: 15px;
+}
+.faq-answer::before {
+  content: "A";
+  position: absolute;
+  left: 8px;
+  top: -4px;
+  font-family: Georgia, serif;
+  color: var(--accent);
+  font-size: 20px;
+}
+.faq-answer p { margin: 0 0 10px; }
+.faq-answer ul { margin: 0 0 10px; padding-left: 1.2em; }
+
+/* ---------- Samples ---------- */
+.sample-block { margin-bottom: 30px; }
+.sample-meta {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 30px;
+  margin-bottom: 26px;
+}
+.sample-meta ul { margin: 0; padding-left: 1.2em; font-size: 14px; }
+.sample-meta h3, .sample-meta h4 { margin: 0 0 6px; font-size: 14px; color: var(--accent-dark); }
+
+.sample-sheet {
+  position: relative;
+  border: 1px solid var(--line);
+  box-shadow: 0 10px 30px rgba(38,50,56,.07);
+  overflow-x: auto;
+}
+.sample-sheet .fiction-badge { margin: 12px 14px; }
+.sample-sheet svg { display: block; width: 100%; min-width: 640px; height: auto; }
+.sample-caption { font-size: 12px; color: var(--muted); margin-top: 10px; }
+
+/* 簡易家系図 */
+.sheet-simple { background: #fff; }
+
+/* 保存用家系図（A3横 = 420:297） */
+.sheet-keepsake { background: var(--kinari); }
+
+/* 報告書見本 */
+.report-sheet {
+  background: #fff;
+  border: 1px solid var(--line);
+  box-shadow: 0 10px 30px rgba(38,50,56,.07);
+  padding: 44px 48px;
+  position: relative;
+}
+.report-sheet .fiction-badge { position: absolute; top: 14px; right: 14px; }
+.report-sheet h3 {
+  margin: 0 0 4px;
+  font-size: 22px;
+  text-align: center;
+}
+.report-sheet .report-sub { text-align: center; color: var(--muted); font-size: 13px; margin: 0 0 28px; }
+.report-sheet h4 {
+  font-family: var(--mincho);
+  font-weight: 500;
+  font-size: 17px;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 4px;
+  margin: 28px 0 12px;
+}
+.report-sheet p { font-size: 14px; margin: 0 0 10px; }
+.report-sheet table.data { font-size: 13px; }
+.report-sheet table.data th, .report-sheet table.data td { padding: 8px 12px; }
+.report-toc { columns: 2; font-size: 14px; padding-left: 1.4em; margin: 0; }
+
+.timeline { list-style: none; padding: 0; margin: 0; font-size: 14px; }
+.timeline li {
+  display: grid;
+  grid-template-columns: 150px 1fr;
+  gap: 16px;
+  padding: 8px 0;
+  border-bottom: 1px dashed var(--line);
+}
+.timeline time { color: var(--accent-dark); font-weight: 600; }
+
+/* ---------- Page nav cards (top page) ---------- */
+.guide-links {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+.guide-link {
+  display: block;
+  text-decoration: none;
+  border: 1px solid var(--line);
+  background: var(--white);
+  padding: 24px 22px;
+  transition: .2s;
+}
+.guide-link:hover { border-color: var(--accent); transform: translateY(-2px); }
+.guide-link .section-label { font-size: 11px; }
+.guide-link strong {
+  display: block;
+  font-family: var(--mincho);
+  font-weight: 500;
+  font-size: 19px;
+  margin: 4px 0 6px;
+}
+.guide-link span.desc { display: block; font-size: 13px; color: var(--muted); line-height: 1.7; }
+
+/* ---------- Referral ---------- */
+main > section.referral { background: #e9e6dc; }
+.referral-box {
+  max-width: 760px;
+  margin: auto;
+  text-align: center;
+  padding: 42px 30px;
+  border: 1px solid var(--line);
+  background: var(--white);
+}
+.discount { font-family: var(--mincho); font-size: 26px; margin: 12px 0; }
+
+/* ---------- note ---------- */
+main > section.note-section { background: var(--white); }
+.note-wrap {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(280px, .85fr);
+  gap: 42px;
+  align-items: start;
+}
+.note-intro { color: var(--muted); max-width: 680px; }
+.note-name {
+  margin: 18px 0 8px;
+  font-family: var(--mincho);
+  font-size: 25px;
+  font-weight: 500;
+  letter-spacing: .06em;
+}
+.note-topics { display: flex; flex-wrap: wrap; gap: 8px; margin: 20px 0 26px; }
+.note-topic {
+  display: inline-block;
+  padding: 5px 11px;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  color: var(--muted);
+  font-size: 12px;
+}
+.note-link {
+  display: inline-block;
+  text-decoration: none;
+  padding-bottom: 3px;
+  border-bottom: 1px solid var(--accent);
+  color: var(--accent-dark);
+  font-size: 14px;
+}
+.note-card { border: 1px solid var(--line); background: var(--paper); padding: 28px; }
+.note-card-label { color: var(--gold-text); font-size: 11px; letter-spacing: .14em; text-transform: uppercase; }
+.note-card h3 { margin: 8px 0 12px; font-size: 21px; }
+.note-card p { color: var(--muted); font-size: 13px; margin: 0 0 18px; }
+
+/* ---------- Contact ---------- */
+main > section.contact {
+  text-align: center;
+  background: var(--accent);
+  color: white;
+}
+.contact .section-label { color: #f0e6cc; }
+.contact p { color: rgba(255,255,255,.94); }
+.contact .button { background: white; color: var(--accent-dark); border-color: white; margin-top: 15px; }
+.contact .button:hover { background: #f3f1eb; }
+.contact-email { margin-top: 20px; font-size: 15px; letter-spacing: .02em; }
+.contact-email a { color: inherit; text-decoration: underline; text-underline-offset: 3px; overflow-wrap: anywhere; }
+.contact-note { margin-top: 8px; font-size: 13px; }
+
+/* ---------- Footer ---------- */
+footer {
+  padding: 40px 0 28px;
+  font-size: 12px;
+  color: var(--muted);
+  background: var(--white);
+  border-top: 1px solid var(--line);
+}
+.footer-nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px 22px;
+  margin-bottom: 18px;
+  font-size: 13px;
+}
+.footer-nav a { text-decoration: none; }
+.footer-nav a:hover { color: var(--accent); }
+.copyright { text-align: center; }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1000px) {
+  .site-nav { gap: 14px; font-size: 13px; }
+  .flow { grid-template-columns: repeat(4, 1fr); }
+  .guide-links { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 860px) {
+  .nav-toggle { display: inline-block; }
+  .site-nav {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    gap: 0;
+    background: var(--white);
+    border-bottom: 1px solid var(--line);
+    padding: 6px 20px 14px;
+    font-size: 15px;
+  }
+  .site-nav.is-open { display: flex; }
+  .site-nav a { padding: 10px 0; border-bottom: 1px solid var(--line); }
+  .site-nav a:last-child { border-bottom: 0; }
+  .site-nav a[aria-current="page"] { border-bottom: 1px solid var(--line); color: var(--accent-dark); font-weight: 600; }
+
+  /* 列の多い表・系統図は縮めず横スクロールで表示 */
+  table.data.wide { min-width: 680px; }
+  #lineage .lineage-figure svg { min-width: 560px; }
+
+  .plans, .features { grid-template-columns: 1fr; }
+  .flow { grid-template-columns: 1fr; }
+  .note-wrap { grid-template-columns: 1fr; }
+  .plan-grid, .sample-meta, .lineage-figures { grid-template-columns: 1fr; }
+  .hero { min-height: 570px; }
+  section { padding: 65px 0; }
+  .plan-detail { padding: 30px 24px; }
+  .report-sheet { padding: 48px 22px 30px; }
+  .report-toc { columns: 1; }
+}
+
+@media (max-width: 480px) {
+  .container { width: min(100% - 28px, 1080px); }
+  .hero h1 { font-size: 38px; }
+  .hero-lead { font-size: 15px; }
+  .card { padding: 26px 22px; }
+  .guide-links { grid-template-columns: 1fr; }
+  .flow-detail > li { grid-template-columns: 52px 1fr; gap: 0 16px; }
+  .flow-num { width: 52px; height: 52px; font-size: 18px; }
+  .flow-detail > li::before { left: 25px; top: 52px; }
+  .timeline li { grid-template-columns: 1fr; gap: 0; }
+}
+
+@media print {
+  header, footer, .contact, .nav-toggle { display: none !important; }
+  section { padding: 30px 0; }
+}
